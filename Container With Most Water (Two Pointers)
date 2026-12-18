@@ -1,0 +1,22 @@
+//Container With Most Water (Two Pointers)
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int maxArea(std::vector<int>& height) {
+    int max_water = 0, left = 0, right = height.size() - 1;
+    while (left < right) {
+        int width = right - left;
+        int current_height = std::min(height[left], height[right]);
+        max_water = std::max(max_water, width * current_height);
+        if (height[left] < height[right]) left++;
+        else right--;
+    }
+    return max_water;
+}
+
+int main() {
+    std::vector<int> heights = {1, 8, 6, 2, 5, 4, 8, 3, 7};
+    std::cout << "Max Storable Volume: " << maxArea(heights) << std::endl;
+    return 0;
+}
